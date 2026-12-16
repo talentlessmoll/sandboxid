@@ -82,10 +82,11 @@ fun SettingsScreen(
                     style = MaterialTheme.typography.bodySmall
                 )
                 Button(onClick = {
-                    val intent = Intent(Settings.ACTION_REQUEST_SET_DEFAULT_AUTOFILL_SERVICE).apply {
+                    val intent = Intent("android.settings.REQUEST_SET_DEFAULT_AUTOFILL_SERVICE").apply {
                         data = Uri.parse("package:${context.packageName}")
                     }
-                    context.startActivity(intent)
+                    runCatching { context.startActivity(intent) }
+                        .onFailure { context.startActivity(Intent(Settings.ACTION_SETTINGS)) }
                 }) {
                     Icon(Icons.Default.Key, contentDescription = null)
                     Spacer(Modifier.width(6.dp))
